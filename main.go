@@ -209,8 +209,8 @@ Commands:
   send <message>        Send a message as the currently selected user
   remove <username>     Disconnect a user
   who                   Show the currently selected user
-  help                  Show this help text
-  quit / exit           Gracefully shut down and exit
+  help                  Show the commands list
+  quit / exit           Shut down and exit
 `)
 }
 
@@ -225,6 +225,7 @@ func main() {
 
 	// Start the server goroutine.
 	go server.run()
+
 
 	// Handle Ctrl+C.
 	signalCh := make(chan os.Signal, 1)
@@ -309,6 +310,7 @@ func main() {
 					}
 				}
 			}
+
 
 			server.mu.Unlock()
 
